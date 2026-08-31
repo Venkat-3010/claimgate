@@ -33,6 +33,14 @@ describe("config schema", () => {
       expect(parsed.data.policy.failOnEmptyTests).toBe(true);
     }
   });
+
+  it("accepts jest gates", () => {
+    const parsed = ClaimgateConfigSchema.safeParse({
+      version: 1,
+      gates: [{ id: "unit-tests", type: "jest" }],
+    });
+    expect(parsed.success).toBe(true);
+  });
 });
 
 describe("defaultConfigYaml stack", () => {

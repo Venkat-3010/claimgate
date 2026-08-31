@@ -137,6 +137,25 @@ importers:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.1)
 
+  packages/adapters/jest:
+    dependencies:
+      '@claimgate/core':
+        specifier: workspace:*
+        version: link:../../core
+      fast-glob:
+        specifier: ^3.3.2
+        version: 3.3.3
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@22.20.1)
+
   packages/adapters/typescript:
     dependencies:
       '@claimgate/core':
@@ -183,6 +202,9 @@ importers:
       '@claimgate/adapter-env':
         specifier: workspace:*
         version: link:../adapters/env
+      '@claimgate/adapter-jest':
+        specifier: workspace:*
+        version: link:../adapters/jest
       '@claimgate/adapter-typescript':
         specifier: workspace:*
         version: link:../adapters/typescript
@@ -252,6 +274,9 @@ importers:
       '@claimgate/adapter-env':
         specifier: workspace:*
         version: link:../adapters/env
+      '@claimgate/adapter-jest':
+        specifier: workspace:*
+        version: link:../adapters/jest
       '@claimgate/adapter-typescript':
         specifier: workspace:*
         version: link:../adapters/typescript
