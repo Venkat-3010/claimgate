@@ -73,7 +73,7 @@ pnpm install && pnpm build && pnpm claimgate --help
 claimgate init
 ```
 
-2. **Edit** `claimgate.yaml` — enable the gates you care about (typescript, vitest, drizzle, env, agent-rules, or raw `command`).
+2. **Edit** `claimgate.yaml` — enable the gates you care about (typescript, jest, vitest, drizzle, env, agent-rules, or raw `command`).
 
 3. **Verify**
 
@@ -111,7 +111,7 @@ Policy also rejects packs whose HEAD no longer matches (when `policy.bindToHead:
 | Policy | Default | Meaning |
 | --- | --- | --- |
 | `bindToHead` | `true` | Pack git HEAD must match current HEAD |
-| `failOnSkippedTests` | `true` | New `it.skip` / `xit` / etc. fail the vitest gate |
+| `failOnSkippedTests` | `true` | New `it.skip` / `xit` / etc. fail test gates |
 | `failOnDeletedTests` | `true` | Test files disappearing vs last pack fail the gate |
 | `failOnEmptyTests` | `true` | Empty suite / no matching tests → finding `no_tests` (not generic `test_failure`) |
 
@@ -120,6 +120,7 @@ Policy also rejects packs whose HEAD no longer matches (when `policy.bindToHead:
 
 | Type | Package | Catches |
 | --- | --- | --- |
+| `jest` | `@claimgate/adapter-jest` | Failures, skips, deleted tests, empty suites (`no_tests`) |
 | `vitest` | `@claimgate/adapter-vitest` | Failures, skips, deleted tests, empty suites (`no_tests`) |
 | `drizzle` | `@claimgate/adapter-drizzle` | Schema without migrations / hash drift |
 | `env` | `@claimgate/adapter-env` | Env-contract drift |
@@ -127,7 +128,7 @@ Policy also rejects packs whose HEAD no longer matches (when `policy.bindToHead:
 | `agent-rules` | `@claimgate/adapter-agent-rules` | Missing `AGENTS.md` (etc.) |
 | `command` | (typescript package) | Arbitrary shell exit codes |
 
-Wanted next: [Jest](https://github.com/Venkat-3010/claimgate/issues/1), [Playwright](https://github.com/Venkat-3010/claimgate/issues/2), [Prisma](https://github.com/Venkat-3010/claimgate/issues/3).
+Wanted next: [Playwright](https://github.com/Venkat-3010/claimgate/issues/2), [Prisma](https://github.com/Venkat-3010/claimgate/issues/3).
 
 ## Example: false-green demo
 
@@ -207,7 +208,7 @@ packages/config     # claimgate.yaml Zod schema
 packages/core       # packs, policy, runner
 packages/cli        # claimgate binary
 packages/mcp        # MCP server (3 tools)
-packages/adapters/* # vitest, drizzle, env, typescript, agent-rules
+packages/adapters/* # jest, vitest, drizzle, env, typescript, agent-rules
 examples/*          # false-green + clean-green demos
 action/             # composite GitHub Action
 docker/             # Dockerfile + Compose

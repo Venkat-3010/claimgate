@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const GateTypeSchema = z.enum([
   "typescript",
+  "jest",
   "vitest",
   "drizzle",
   "env",

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { createAgentRulesAdapter } from "@claimgate/adapter-agent-rules";
 import { createDrizzleAdapter } from "@claimgate/adapter-drizzle";
 import { createEnvAdapter } from "@claimgate/adapter-env";
+import { createJestAdapter } from "@claimgate/adapter-jest";
 import { createCommandAdapter, createTypescriptAdapter } from "@claimgate/adapter-typescript";
 import { createVitestAdapter } from "@claimgate/adapter-vitest";
 import {
@@ -28,6 +29,7 @@ export const VERSION = "0.1.0";
 
 function defaultAdapters() {
   return createAdapterRegistry([
+    createJestAdapter(),
     createVitestAdapter(),
     createDrizzleAdapter(),
     createEnvAdapter(),

@@ -39,6 +39,7 @@
     "@claimgate/adapter-agent-rules": "workspace:*",
     "@claimgate/adapter-drizzle": "workspace:*",
     "@claimgate/adapter-env": "workspace:*",
+    "@claimgate/adapter-jest": "workspace:*",
     "@claimgate/adapter-typescript": "workspace:*",
     "@claimgate/adapter-vitest": "workspace:*",
     "@claimgate/config": "workspace:*",
